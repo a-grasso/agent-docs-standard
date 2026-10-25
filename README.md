@@ -76,3 +76,10 @@ python3 standard/tools/ads-lint.py --root <project>
 3. Browse [`example/`](./example/) - start at [`example/AGENTS.md`](./example/AGENTS.md) and
    navigate the way an agent would: follow `ref:` down, `up:` back, `dep:` outward.
 4. Copy from [`standard/templates/`](./standard/templates/) to adopt it in your own repo.
+
+## License
+
+[MIT](./LICENSE) - the same licence as [AGENTS.md](https://github.com/openai/agents.md),
+whose profile this is. Spec, templates, example and tooling alike: copy them into your own
+repo, adapt them, ship them commercially. Templates are meant to be edited beyond
+recognition, so no attribution is expected on what you make from them.

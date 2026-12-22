@@ -38,9 +38,9 @@ SLUG = r"[a-z0-9][a-z0-9.-]*"          # §2
 ADR_FILE_RE = re.compile(rf"^\d{{4}}-{SLUG}\.md$")
 RECORD_FILE_RE = re.compile(rf"^\d{{4}}-\d{{2}}-\d{{2}}-{SLUG}\.md$")
 
-# Classes whose documents are immutable and dated (§7.1.3): §4.7 does not
+# Classes whose documents are dated (§7.1.3): §4.7 does not
 # reach them, because a dated document's reader can date what it says.
-IMMUTABLE_CLASSES = {"adr", "decisions", "records"}
+DATED_CLASSES = {"adr", "decisions", "records"}
 
 # §4.7.1. Deliberately excludes now/since/still/new/old/legacy: their innocent
 # uses are common, and a check that fires on every "now" trains its readers to
@@ -688,10 +688,8 @@ class Linter:
                 if f.lower() == "glossary.md":
                     self._check_glossary_placement(full, dirpath, index_docs)
                 self._check_status_frontmatter(full)
-                if parent not in IMMUTABLE_CLASSES:
-                    # §7.2.4 stops at the immutable classes for the same reason
-                    # §4.7.4 does: a dated document cannot be rewritten to say
-                    # something else, so a finding against it has no fix.
+                if parent not in DATED_CLASSES:
+                    # §4.7.4: the reader of a dated document can date what it says.
                     self._check_time_neutral(full, "§7.1.3")
                     self._check_vocabulary(full)
         if not saw_adr:

@@ -73,10 +73,11 @@ name the file to read in that repo.
   `dep` git URLs. Same node structure either way.
 
 ## docs/ taxonomy
-Every class in `docs/` is durable. Immutable-and-dated, or mutable-and-time-neutral (§7.1.3):
+Every class in `docs/` is durable. Dated, or time-neutral (§7.1.3):
 
 - `adr/` - `NNNN-slug.md`, frontmatter `status: proposed|accepted|superseded|deprecated`.
-  Immutable once accepted; reverse via a new ADR. Also carries `revisit-when:` (a *checkable*
+  Edited in place while the decision holds, leaving a `Changed YYYY-MM-DD:` line; reverse via
+  a new ADR. Also carries `revisit-when:` (a *checkable*
   reopening condition; omitting it asserts permanence). It names neither an issue (§7.3.5.2)
   nor the doc that states it as current fact: that doc cites the ADR, never the reverse
   (§7.4.2.1).

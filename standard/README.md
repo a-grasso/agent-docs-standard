@@ -91,13 +91,13 @@ flowchart TD
     classDef q fill:#fffbe6,stroke:#c8a415,color:#5c4a00
     classDef tracker fill:#fdeef4,stroke:#c0397c,color:#6b1140
     classDef ctx fill:#eaf3ff,stroke:#2f6fb5,color:#12365e
-    classDef immutable fill:#eef6ee,stroke:#3f8a4a,color:#1d4523
-    classDef mutable fill:#f3eefb,stroke:#7a4fb5,color:#33195e
+    classDef dated fill:#eef6ee,stroke:#3f8a4a,color:#1d4523
+    classDef neutral fill:#f3eefb,stroke:#7a4fb5,color:#33195e
     class R1,R2,R3,R5 q
     class TR tracker
     class AG ctx
-    class ADR,DEC,REC immutable
-    class R6 mutable
+    class ADR,DEC,REC dated
+    class R6 neutral
     class K q
 ```
 
@@ -115,13 +115,13 @@ needs is worth a pointer. A real invariant that fires rarely goes to the class t
 it constrains and is reached from `AGENTS.md`, not restated in it - and it keeps naming its
 enforcer when it gets there, because that is a property of the rule and not of the file.
 
-**Time semantics follow mutability, not class-by-class taste.** Every destination in `docs/`
+**Time semantics follow the class, not taste.** Every destination in `docs/`
 is one of two kinds, and its class decides which:
 
 | | Classes | Rule |
 |---|---|---|
-| **Immutable and dated** | `adr/`, `decisions/`, `records/` | Written once, never edited. Dated by design, so time-connotated prose is admissible and expected: the reader can date every claim. |
-| **Mutable and time-neutral** | `concept/`, `glossary.md`, `references/`, `guides/`, `runbooks/`, `domain/`, and any class a project adds | Edited in place, so they describe only what is true now. §4.7 applies: no "recently", no "no longer", no narration of change. Their history is their diff. |
+| **Dated** | `adr/`, `decisions/`, `records/` | Time-connotated prose is admissible and expected: the reader can date every claim. `decisions/` and `records/` are written once. An ADR is edited in place while its decision holds; a reversal is a new ADR. |
+| **Time-neutral** | `concept/`, `glossary.md`, `references/`, `guides/`, `runbooks/`, `domain/`, and any class a project adds | Edited in place, so they describe only what is true now. §4.7 applies: no "recently", no "no longer", no narration of change. Their history is their diff. |
 
 A project adding a class **must** declare which side it falls on. That single question settles
 the class's naming, whether it may narrate history, and what invalidates it.

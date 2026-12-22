@@ -51,8 +51,8 @@ work state out of the permanent record entirely.
 
 ![A project tree: the root AGENTS.md is the project index; each module (api, web, worker, infra) has its own AGENTS.md linked to the index by ref and up, and its own docs/ folder. The index points off-repo with dep (other repos, external docs) and to the issue tracker with tracker.](./assets/ads-model.svg)
 
-Every class in a node's `docs/` is durable, and each is either **immutable and dated**
-(`adr/`, `decisions/`, `records/`) or **mutable and time-neutral** (everything else). Work in
+Every class in a node's `docs/` is durable, and each is either **dated**
+(`adr/`, `decisions/`, `records/`) or **time-neutral** (everything else). Work in
 flight is not in `docs/` at all; it is in the tracker.
 
 ## Tooling

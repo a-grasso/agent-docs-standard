@@ -251,11 +251,11 @@ is precisely the cost the context file existed to remove.
 
 4.7.3. Nothing is lost by the rule. Change history is recorded by version control; decision
 history by `adr/` (§7.2.1) and `decisions/` (§7.2.2); event history by `records/` (§7.2.3).
-All three are dated and immutable **by design** (§7.1.3). Removing history from a context file
+All three are dated **by design** (§7.1.3). Removing history from a context file
 relocates it to the artifacts that can carry a date honestly.
 
-4.7.4. §4.7 governs context files. It reaches every *mutable* document in `docs/` by way of
-§7.1.3, and reaches none of the immutable ones: a dated record may narrate freely, because its
+4.7.4. §4.7 governs context files. It reaches every *time-neutral* document in `docs/` by way
+of §7.1.3, and reaches none of the dated ones: a dated record may narrate freely, because its
 reader can date what it says.
 
 ---
@@ -383,19 +383,21 @@ Every class is **durable**: `docs/` is the project's permanent record, and work 
 belongs to the other substrate (§7.3). The standard defines the classes in §7.2; projects
 **MAY** add classes, subject to §7.1.3 and §7.1.4.
 
-7.1.3. **Time semantics follow mutability.** Every document is either *immutable and dated* or
-*mutable and time-neutral*. Its class decides which, and a project adding a class **MUST**
+7.1.3. **A class is dated or time-neutral.** Every document is either *dated*, so its reader can
+date what it says, or *time-neutral*, so it says only what is true now. Its class decides
+which, and a project adding a class **MUST**
 declare which side that class falls on:
 
 | Class | Mutability | Time |
 |-------|------------|------|
-| `adr/` (§7.2.1), `decisions/` (§7.2.2) | immutable once recorded | dated **by design**; the project's decision history |
+| `adr/` (§7.2.1) | edited in place while the decision holds; a reversal is a new ADR | dated **by design**; the project's decision history |
+| `decisions/` (§7.2.2) | immutable once recorded | dated **by design**; the project's decision history |
 | `records/` (§7.2.3) | immutable once written | dated **by design**; the project's event history |
 | every other class (§7.2.4 onward) | edited in place | time-neutral; §4.7 applies |
 
-A mutable document that narrates its own history has no reader who can date the narration and
-no mechanism that keeps it true. The history of a mutable document is its diff; the history of
-a decision is an ADR; the history of an event is a record.
+A time-neutral document that narrates its own history has no reader who can date the narration
+and no mechanism that keeps it true. The history of a time-neutral document is its diff; the
+history of a decision is an ADR; the history of an event is a record.
 
 7.1.4. **Records and scaffolding.** Within `docs/`, a `README.md` and any file or folder whose
 name begins with `_` (e.g. `_template.md`) is **scaffolding**: a file that helps an author
@@ -406,12 +408,11 @@ writing a document of that class encounters its template.
 7.1.5. **An unknown is recorded as unknown.** A durable document is written from what was
 established, and a field whose answer was not established **MUST NOT** be filled with a
 plausible one: the honest entry is *not recorded*. This is §4.6.1 applied to the permanent
-record, and it bites harder here than in a context file. An ADR is immutable (§7.2.1), so an
-invented alternative or an invented force is permanent, and the next decision is argued
-against an option nobody ever considered; a record is dated evidence of an event, and an
-invented detail in it is evidence of something that did not happen. Neither is repairable by
-the mechanism its class provides, because neither is distinguishable afterwards from what the
-document got right.
+record, and it bites harder here than in a context file. An ADR outlives the
+people who could correct it, so an invented alternative or an invented force stays, and the
+next decision is argued against an option nobody ever considered; a record is dated evidence of
+an event, and an invented detail in it is evidence of something that did not happen. Neither
+gets repaired, because neither is distinguishable afterwards from what the document got right.
 
 ### 7.2 Document classes
 
@@ -419,9 +420,15 @@ document got right.
 - Files **MUST** be named `NNNN-slug.md`: a zero-padded sequence number and a slug (§2),
   e.g. `0007-event-schema.md`.
 - Each ADR **MUST** carry frontmatter `status: proposed | accepted | superseded | deprecated`.
-- Once `accepted`, an ADR **MUST NOT** be edited except to change its status. A reversal is a
-  **new** ADR that references the old one; the old one's status becomes `superseded` with a
-  pointer to the successor.
+- An `accepted` ADR is edited in place while its decision holds: where it drifted from the
+  code, was refined, or was wrong in detail. It states the decision in force, and version
+  control keeps the earlier wording. A change to what the ADR requires **SHOULD** leave a line
+  `Changed YYYY-MM-DD: <what and why>` at the end of its Decision, so the document stays dated
+  (§7.1.3).
+- A **reversal** is a **new** ADR that references the old one; the old one's status becomes
+  `superseded` with a pointer to the successor. An edit that changes what the decision *is* is
+  a reversal and **MUST NOT** be made in place: its reasoning would be left in a diff nobody
+  reads.
 - Each ADR **SHOULD** additionally carry:
 
   | Key | Content |
@@ -429,16 +436,15 @@ document got right.
   | `revisit-when` | A **checkable** condition under which the decision reopens. |
 
 - An ADR **MUST NOT** point at the document that states its decision as current fact. The link
-  runs the other way (§7.4.2). An ADR is immutable and the stating document is not, so a
-  pointer in that direction is one that goes stale where it cannot be repaired: the target is
-  renamed or absorbed, and correcting the ADR would require superseding a decision that never
-  changed.
+  runs the other way (§7.4.2). The stating document is renamed
+  or absorbed as the project changes while the decision stands, so a pointer in that direction
+  goes stale in a file that the change gave nobody a reason to open.
 - `revisit-when` **MUST** state a condition a reader can evaluate. *"When cost per signal type
   is measured"* is checkable; *"when we have more data"* is not, and **MUST NOT** be used - a
   field that degrades into "revisit later" is the same as no field.
 - **Omitting `revisit-when` asserts permanence.** A provisional decision and a settled one look
-  identical the moment they are written down, and immutability then preserves that confusion
-  indefinitely. The field is the only thing that tells them apart, so its absence is a claim,
+  identical the moment they are written down, and nothing later separates them. The field is
+  the only thing that tells them apart, so its absence is a claim,
   not an oversight.
 
 7.2.2. **`decisions/`** - a lighter-weight decision log for choices too small for an ADR.
@@ -478,7 +484,7 @@ someone needed to edit was a choice that deserved an ADR (§7.4.4).
 - The rejected-synonym list is the load-bearing half of an entry. A glossary that only defines
   terms *records* vocabulary; one that names the terms to avoid *prevents drift*, and unlike a
   definition it is mechanically checkable, because an avoid-list is a search pattern.
-  Conformance tooling **SHOULD** run that pattern over the project's context files and mutable
+  Conformance tooling **SHOULD** run that pattern over the project's context files and time-neutral
   documents, and report each hit.
 - A synonym that one entry rejects and another entry makes canonical is the one case the
   pattern cannot decide: a grep does not know which entry a sentence is about, and the term is
@@ -625,12 +631,12 @@ the enforcer would make A3 a route for quietly turning the first into the second
 it, that destination **MUST** link to the first rather than restate it. Two copies of a rule
 are two rules, and they will diverge.
 
-7.4.2.1. **The link runs from the mutable document to the immutable one.** A document that
+7.4.2.1. **The link runs from the stating document to the ADR.** A document that
 states a decision as current fact **MUST** cite the ADR that decided it; the ADR **MUST NOT**
 cite the document (§7.2.1). Both halves of that rule earn their place. The citation lives in
 the file that changes, so it is repaired by the same commit that invalidates it, and it is an
-ordinary reference that a link checker can resolve. The reverse pointer would sit in a file
-nobody may edit. Where two mutable documents could each reasonably state the same fact,
+ordinary reference that a link checker can resolve. The reverse pointer would sit in a
+file that commit does not touch. Where two documents could each reasonably state the same fact,
 whichever one cites the ADR is the one that states it, and the other links to *it*.
 
 7.4.3. A rule and the prose describing it are **substitutes, not complements**. When a
@@ -648,7 +654,7 @@ by the symptom it leaves in the destination that wrongly received it:
 |---------|-----------------|
 | A document stating status, ownership, or what is next | an issue (R1) |
 | A context file over the §3.4 budget | detail that belongs in a durable class (R6) |
-| Time-connotated prose in a mutable document (§4.7) | rationale that belongs in an ADR (R3), or an event that belongs in `records/` (R5) |
+| Time-connotated prose in a time-neutral document (§4.7) | rationale that belongs in an ADR (R3), or an event that belongs in `records/` (R5) |
 | An ADR of two lines with no rationale | a `decisions/` entry (R4) |
 | An edited `decisions/` entry or record | a choice that deserved an ADR (R3) |
 | A durable doc no context file points to | content that was never routed, only filed |
@@ -808,6 +814,9 @@ time neutrality (§4.7); `records/`, a dated immutable class for events (§7.2.3
 (§7.4); the ADR field `revisit-when` (§7.2.1); the `tracker` key, which gives the second
 substrate an address (§4.2, §7.3.5); a tree-wide scaffolding exemption (§7.1.4), generalised
 from the `adr/`-only carve-out of 1.0.
+
+**Changed.** An accepted ADR is edited in place while its decision holds, and only a reversal is a
+new ADR (§7.2.1). Document classes are split into dated and time-neutral (§7.1.3).
 
 **Removed.** Per-document issue links: no document names a tracker item, and the ADR field
 `decides` is gone with that rule (§7.3.5.2). The ephemeral classes `plans/` and `reviews/`,

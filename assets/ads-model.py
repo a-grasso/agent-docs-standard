@@ -117,7 +117,7 @@ text(618, 336, "work state never enters the repo", size=12, mono=False, fill=MUT
 LEGEND_Y = 650
 add(f'<path d="M24,{LEGEND_Y - 22} H{W - 24}" stroke="#e9ecef"/>')
 x = 40
-for colors, label in [(IMM, "immutable, dated"), (MUT, "mutable, time-neutral"), (DOCS, "docs/ folder")]:
+for colors, label in [(IMM, "dated"), (MUT, "time-neutral"), (DOCS, "docs/ folder")]:
     add(f'<rect x="{x}" y="{LEGEND_Y - 7}" width="14" height="14" rx="3" fill="{colors[0]}" stroke="{colors[1]}"/>')
     text(x + 22, LEGEND_Y + 0.5, label, size=12, mono=False, fill=MUTED)
     x += 22 + len(label) * 6.6 + 28

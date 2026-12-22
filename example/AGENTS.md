@@ -41,7 +41,7 @@ dashboards and alerts to operators.
   `functions` contract tests.
 - **One vocabulary:** name domain concepts as [`docs/glossary.md`](docs/glossary.md) names
   them, in identifiers, test names and commits alike. Enforced by `ads-lint`'s §7.2.4
-  avoid-list check, which greps every context file and mutable document for a rejected
+  avoid-list check, which greps every context file and time-neutral document for a rejected
   synonym.
 - **Work state is not in this repository:** status, sequencing and what is next live in the
   issue tracker, never in `docs/` or a context file. ADR-0004; enforced by `ads-lint`'s §7.3.2

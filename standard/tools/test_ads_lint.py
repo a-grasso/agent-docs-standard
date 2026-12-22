@@ -341,7 +341,7 @@ class RecordNaming(DocsCase):
 
 
 class TimeNeutrality(DocsCase):
-    """§4.7.1 in context files, §7.1.3 in mutable durable docs."""
+    """§4.7.1 in context files, §7.1.3 in time-neutral durable docs."""
 
     def test_mutable_doc_narrating_a_change_warns(self):
         self.doc("guides/deploy.md", "# Deploy\n\nWe migrated from Ansible to Nix.\n")
@@ -495,7 +495,7 @@ class RecordDatesAreReal(DocsCase):
 
 
 class TimeNeutralityReporting(DocsCase):
-    """§4.7.1 in a mutable class (§7.1.3)."""
+    """§4.7.1 in a time-neutral class (§7.1.3)."""
 
     def test_every_term_on_a_line_is_reported(self):
         self.doc("guides/g.md",
@@ -725,7 +725,7 @@ class VocabularyCase(unittest.TestCase):
     def test_glossary_itself_is_exempt(self):
         self.assertEqual(self.lint(), [])
 
-    def test_immutable_classes_are_exempt(self):
+    def test_dated_classes_are_exempt(self):
         self.doc("records/2026-08-14-outage.md",
                  "# Outage\n\nThe customer called it a measurement.\n")
         self.assertEqual(self.lint(), [])

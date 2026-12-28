@@ -8,6 +8,7 @@ description: >-
   CLAUDE.md aliases + a docs/ skeleton from templates, and verifies the result with ads-lint.
   Use when the user wants to adopt, install, bootstrap, retrofit, or "set up the doc standard"
   in a project. User-invoked; do not auto-trigger.
+disable-model-invocation: true
 ---
 
 # Adopt the Agent Docs Standard
@@ -17,8 +18,9 @@ and leave it **lint-clean**. Work in phases. Prefer **inference over interrogati
 what you can, then confirm concisely; only ask the user what you genuinely cannot determine.
 
 **Guardrails**
-- **Additive only.** You create/modify docs (`AGENTS.md`, `CLAUDE.md`, `docs/`). Do **not**
-  edit source code or move files around.
+- **Docs only.** You create/modify docs (`AGENTS.md`, `CLAUDE.md`, `docs/`). Do **not** edit
+  source code. Move or delete files only under "Migrating a 1.0 tree", showing the user each
+  move first.
 - **Never fabricate.** If you don't know a value (a dep URL, a build command, a constraint),
   **omit it** and list it in the handoff. This is SPEC §4.6.1, and it is the rule you are most
   likely to break: the four admissibility tests score an invented line highly, so nothing
